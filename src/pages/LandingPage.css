@@ -1,0 +1,293 @@
+/* ============================================
+   Landing Page — 3x2 Strict Grid
+   ============================================ */
+
+.landing-page {
+  /* Enforce strict non-scrollable bounds */
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  position: relative;
+}
+
+/* ---------- Animated Mesh Background ---------- */
+.landing-page__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #fafafa;
+}
+
+.landing-page__mesh-blob {
+  position: absolute;
+  filter: blur(90px);
+  opacity: 0.6;
+  border-radius: 50%;
+  animation: meshFloat 25s infinite alternate ease-in-out;
+}
+
+.landing-page__mesh-blob--1 {
+  background: linear-gradient(135deg, #a78bfa, #c084fc);
+  width: 60vw;
+  height: 60vw;
+  max-width: 800px;
+  max-height: 800px;
+  top: -20%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.landing-page__mesh-blob--2 {
+  background: linear-gradient(135deg, #2dd4bf, #34d399);
+  width: 50vw;
+  height: 50vw;
+  max-width: 700px;
+  max-height: 700px;
+  bottom: -10%;
+  right: -5%;
+  animation-delay: -5s;
+}
+
+.landing-page__mesh-blob--3 {
+  background: linear-gradient(135deg, #fcd34d, #f472b6);
+  width: 40vw;
+  height: 40vw;
+  max-width: 600px;
+  max-height: 600px;
+  top: 40%;
+  left: 30%;
+  animation-delay: -12s;
+  mix-blend-mode: multiply;
+}
+
+.landing-page__noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@keyframes meshFloat {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(5%, 5%) scale(1.05) rotate(5deg); }
+  66% { transform: translate(-2%, 8%) scale(0.95) rotate(-2deg); }
+  100% { transform: translate(-5%, -5%) scale(1.02) rotate(3deg); }
+}
+
+/* ---------- Layout Containers ---------- */
+.landing-page__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) 0;
+}
+
+/* ---------- Compact Header ---------- */
+.landing-page__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.landing-page__logo-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+}
+
+.landing-page__logo-icon {
+  color: var(--color-primary-600);
+}
+
+.landing-page__title {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.landing-page__title-accent {
+  background: linear-gradient(135deg, var(--color-primary-600), #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- 3x2 Grid ---------- */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: var(--space-6);
+  width: 100%;
+  flex-grow: 1;
+  margin: var(--space-6) 0;
+  max-height: 60vh; /* Prevents overflow */
+}
+
+/* ---------- Glassmorphism Card ---------- */
+.module-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.module-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.0));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  opacity: 0.6;
+}
+
+.module-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255,255,255,1);
+}
+
+.module-card:hover::before {
+  opacity: 1;
+}
+
+.module-card__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  padding: var(--space-4);
+}
+
+.module-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.module-card__icon-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.module-card:hover .module-card__icon-wrapper {
+  transform: scale(1.1) translateY(-4px);
+}
+
+.module-card__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Accent Colors on Icons */
+.module-card--hq-operations .module-card__icon-wrapper { color: var(--color-accent-indigo); }
+.module-card--vendor-management .module-card__icon-wrapper { color: var(--color-accent-teal); }
+.module-card--system-config .module-card__icon-wrapper { color: var(--color-accent-slate); }
+.module-card--warehouse-management .module-card__icon-wrapper { color: var(--color-accent-emerald); }
+.module-card--store-operations .module-card__icon-wrapper { color: var(--color-accent-amber); }
+.module-card--reports-analytics .module-card__icon-wrapper { color: var(--color-accent-violet); }
+
+/* Glowing Orbit (Decorative) */
+.module-card__glow-orb {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.module-card:hover .module-card__glow-orb {
+  opacity: 0.4;
+}
+
+.module-card--hq-operations .module-card__glow-orb { background: var(--color-accent-indigo); top: -20px; right: -20px; }
+.module-card--vendor-management .module-card__glow-orb { background: var(--color-accent-teal); bottom: -20px; right: -20px; }
+.module-card--system-config .module-card__glow-orb { background: var(--color-accent-slate); top: -20px; left: -20px; }
+.module-card--warehouse-management .module-card__glow-orb { background: var(--color-accent-emerald); top: -20px; right: -20px; }
+.module-card--store-operations .module-card__glow-orb { background: var(--color-accent-amber); bottom: -20px; left: -20px; }
+.module-card--reports-analytics .module-card__glow-orb { background: var(--color-accent-violet); top: -20px; left: -20px; }
+
+/* ---------- Compact Footer ---------- */
+.landing-page__footer {
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--space-2);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .landing-page {
+    /* Allow scrolling on mobile where 3x2 is impossible */
+    height: auto;
+    overflow: auto;
+  }
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .module-grid {
+    grid-template-columns: 1fr;
+  }
+}

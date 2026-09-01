@@ -1,0 +1,9 @@
+/* ============================================
+   App Shell — Global Layout Styles
+   ============================================ */
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
