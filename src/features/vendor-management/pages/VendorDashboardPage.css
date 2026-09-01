@@ -1,0 +1,106 @@
+/* ============================================
+   Vendor Dashboard Page — WMS View
+   ============================================ */
+
+.vms-page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  color: var(--color-ink);
+}
+
+.vms-main-content {
+  flex: 1 1 0%;
+  padding: 1.5rem 2rem;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+@media (min-width: 1200px) {
+  .vms-main-content {
+    padding: 1.75rem 2.5rem;
+  }
+}
+
+/* Industrial Header Banner matching user's reference image */
+.vms-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(11, 15, 25, 0.04);
+  margin-bottom: 1.5rem;
+}
+
+.vms-banner__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vms-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vms-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.375rem;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vms-banner-btn--primary {
+  background-color: #0b0f19;
+  color: #ffffff;
+  border: 1px solid #0b0f19;
+}
+
+.vms-banner-btn--primary:hover {
+  background-color: var(--color-safety);
+  border-color: var(--color-safety);
+  color: #0b0f19;
+}
+
+.vms-banner-btn--secondary {
+  background-color: #ffffff;
+  color: var(--color-graphite);
+  border: 1px solid var(--color-line);
+}
+
+.vms-banner-btn--secondary:hover {
+  background-color: var(--color-panel);
+  color: var(--color-ink);
+}
+
+/* Page Footer */
+.vms-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.vms-page-footer a {
+  color: inherit;
+  text-decoration: underline;
+}

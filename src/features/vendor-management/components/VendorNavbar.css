@@ -1,0 +1,208 @@
+/* ============================================
+   Vendor Navbar — Industrial Logistics Header
+   ============================================ */
+
+.vms-header-container {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-line);
+  box-shadow: 0 2px 8px rgba(11, 15, 25, 0.04);
+  position: relative;
+  z-index: 50;
+}
+
+/* Primary Top Navigation Bar */
+.vms-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background-color: #ffffff;
+  gap: 1.5rem;
+}
+
+.vms-navbar__left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.vms-navbar__logo {
+  height: 42px;
+  width: auto;
+  display: block;
+}
+
+/* Navigation Tabs */
+.vms-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+}
+
+.vms-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 0.375rem;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #475467;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.vms-nav-link:hover {
+  color: var(--color-ink);
+  background-color: #f1f5f9;
+}
+
+.vms-nav-link--active {
+  background-color: #0b0f19;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(11, 15, 25, 0.2);
+}
+
+.vms-nav-link--active .vms-nav-icon {
+  color: var(--color-safety);
+}
+
+.vms-nav-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Right Section: User & Station */
+.vms-navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vms-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.vms-user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b0f19, #334155);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--color-line);
+}
+
+.vms-user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.vms-user-welcome {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.vms-user-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-mute);
+  letter-spacing: 0.05em;
+}
+
+.vms-logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-panel);
+  color: var(--color-graphite);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.vms-logout-btn:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+/* Secondary Sub-header / Breadcrumb Bar */
+.vms-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 2rem;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.vms-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-graphite);
+}
+
+.vms-breadcrumb__module {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.vms-breadcrumb__sep {
+  color: var(--color-mute);
+}
+
+.vms-breadcrumb__page {
+  color: var(--color-safety-dark);
+  font-weight: 600;
+}
+
+.vms-subbar__meta {
+  display: none;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--color-mute);
+}
+@media (min-width: 768px) {
+  .vms-subbar__meta {
+    display: flex;
+  }
+}
+
+.vms-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #047857;
+  font-weight: 600;
+}
+
+.vms-status-chip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+}

@@ -24,7 +24,7 @@ const modules = [
     name: 'System Configuration',
     telemetry: 'ROLES & POLICIES',
     icon: Settings,
-    path: '/system-config',
+    path: '/login?module=system-config',
   },
   {
     id: 'hq-operations',
@@ -33,7 +33,7 @@ const modules = [
     name: 'HQ Operations',
     telemetry: 'CENTRAL GOVERNANCE',
     icon: Building2,
-    path: '/hq-operations',
+    path: '/login?module=hq-operations',
   },
   {
     id: 'vendor-management',
@@ -42,7 +42,7 @@ const modules = [
     name: 'Vendor Management System',
     telemetry: 'SUPPLIER & PO PIPELINE',
     icon: Users,
-    path: '/vendor-management',
+    path: '/login?module=vendor-management',
   },
   {
     id: 'warehouse-management',
@@ -51,7 +51,7 @@ const modules = [
     name: 'Warehouse Management System',
     telemetry: 'INVENTORY & FULFILLMENT',
     icon: Warehouse,
-    path: '/warehouse-management',
+    path: '/login?module=warehouse-management',
   },
   {
     id: 'store-operations',
@@ -60,7 +60,7 @@ const modules = [
     name: 'Store Operations',
     telemetry: 'POS & DISPATCH FLEET',
     icon: Store,
-    path: '/store-operations',
+    path: '/login?module=store-operations',
   },
   {
     id: 'reports-analytics',
@@ -69,7 +69,7 @@ const modules = [
     name: 'Reports & Analytics',
     telemetry: 'LIVE METRICS & KPIS',
     icon: BarChart3,
-    path: '/reports-analytics',
+    path: '/login?module=reports-analytics',
   },
 ];
 
@@ -87,23 +87,23 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 16, scale: 0.97 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
+  visible: {
+    opacity: 1,
+    y: 0,
     scale: 1,
-    transition: { 
-      type: 'spring', 
-      stiffness: 140, 
-      damping: 16 
+    transition: {
+      type: 'spring',
+      stiffness: 140,
+      damping: 16
     }
   },
 };
 
 const fadeUpVariants = {
   hidden: { opacity: 0, y: -8 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
+  visible: {
+    opacity: 1,
+    y: 0,
     transition: { duration: 0.4, ease: 'easeOut' }
   },
 };
@@ -121,9 +121,9 @@ export default function LandingPage() {
   return (
     <div className="landing-page" onMouseMove={handleMouseMove}>
       {/* Warehouse Atmospheric Photo & Blueprint Grid */}
-      <div 
-        className="landing-page__bg-photo" 
-        style={{ backgroundImage: `url(${warehouseBg})` }} 
+      <div
+        className="landing-page__bg-photo"
+        style={{ backgroundImage: `url(${warehouseBg})` }}
       />
       <div className="landing-page__bg-grid" />
       <div className="landing-page__bg-crosshairs" />
@@ -143,7 +143,7 @@ export default function LandingPage() {
       />
 
       {/* Header */}
-      <motion.header 
+      <motion.header
         className="header"
         initial="hidden"
         animate="visible"
@@ -158,7 +158,7 @@ export default function LandingPage() {
       <main className="main">
         <div className="main__container">
           {/* Page Title */}
-          <motion.div 
+          <motion.div
             className="page-header"
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -174,7 +174,7 @@ export default function LandingPage() {
           </motion.div>
 
           {/* Module Grid (3x2 Strict Layout) */}
-          <motion.div 
+          <motion.div
             className="module-grid"
             variants={containerVariants}
             initial="hidden"
@@ -187,12 +187,11 @@ export default function LandingPage() {
                   <Link to={m.path} className="card">
                     {/* Industrial Caution / Hazard Bar */}
                     <span className="card__caution-bar" />
-                    
+
                     <div className="card__header">
                       <div className="card__icon-wrapper">
                         <IconComponent className="card__icon" strokeWidth={1.75} />
                       </div>
-                      <span className="card__bay-tag">{m.bay} // {m.zone}</span>
                     </div>
 
                     <div className="card__footer">
@@ -203,7 +202,7 @@ export default function LandingPage() {
                           <span>{m.telemetry}</span>
                         </div>
                       </div>
-                      
+
                       <span className="card__action" aria-label="Open Module">
                         <ArrowRight className="card__action-icon" strokeWidth={2} />
                       </span>
@@ -217,7 +216,7 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <motion.footer 
+      <motion.footer
         className="footer"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
