@@ -1,0 +1,247 @@
+/* ============================================
+   System Configuration CSS
+   ============================================ */
+
+.sys-page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  overflow: hidden;
+}
+
+.sys-main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sys-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--color-line);
+  padding-bottom: 0.5rem;
+}
+
+.sys-banner__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+/* Base Card Styling (borrowed from vendor dashboard for consistency) */
+.sys-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm, 6px);
+  box-shadow: var(--shadow-base);
+  padding: 1.5rem;
+}
+
+.sys-card__title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.5rem;
+}
+
+/* 2-Column Form Grid */
+.sys-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  row-gap: 1.5rem;
+}
+
+.sys-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sys-field-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sys-text-input {
+  height: 44px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm, 6px);
+  padding: 0 1rem;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-ink);
+  transition: all 0.2s ease;
+}
+
+.sys-text-input:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.sys-text-input::placeholder {
+  color: var(--color-line-dark);
+}
+
+/* Permissions Matrix */
+.sys-permissions-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm, 6px);
+  padding: 1rem;
+}
+
+.sys-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.sys-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Actions Bar */
+.sys-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.sys-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 44px;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-sm, 6px);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sys-btn--primary {
+  background-color: #0b0f19;
+  color: #ffffff;
+  border: none;
+}
+.sys-btn--primary:hover {
+  background-color: #1e293b;
+  box-shadow: 0 4px 12px rgba(11, 15, 25, 0.15);
+}
+
+.sys-btn--secondary {
+  background-color: transparent;
+  color: var(--color-graphite);
+  border: 1px solid var(--color-line);
+}
+.sys-btn--secondary:hover {
+  background-color: #f1f5f9;
+  border-color: var(--color-mute);
+}
+
+/* Data Table (borrowed from vendor dashboard) */
+.sys-table-container {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm, 6px);
+  background-color: #ffffff;
+}
+
+.sys-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-align: left;
+}
+
+.sys-table th {
+  background-color: #f8fafc;
+  color: var(--color-mute);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--color-line);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sys-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink);
+  vertical-align: middle;
+}
+
+.sys-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.sys-action-link {
+  color: #3b82f6;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sys-action-link:hover {
+  text-decoration: underline;
+}
+
+/* Error/Success Messages */
+.sys-message {
+  padding: 1rem;
+  border-radius: var(--radius-sm, 6px);
+  font-family: var(--font-body);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.sys-message--error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.sys-message--success {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}

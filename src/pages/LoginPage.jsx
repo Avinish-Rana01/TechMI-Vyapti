@@ -95,7 +95,14 @@ export default function LoginPage() {
       setIsSubmitting(false);
       setAuthSuccess(true);
       setTimeout(() => {
-        navigate('/vendor-management/dashboard');
+        if (moduleKey === 'system-config') {
+          navigate('/system-config/user-master');
+        } else if (moduleKey === 'vendor-management') {
+          navigate('/vendor-management/dashboard');
+        } else {
+          // Fallback for unimplemented modules
+          navigate('/');
+        }
       }, 500);
     }, 500);
   }

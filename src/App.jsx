@@ -11,6 +11,8 @@ import {
   TagCreationPage,
 } from './features/vendor-management';
 
+import UserMasterPage from './features/system-config/pages/UserMasterPage';
+
 import './App.css';
 
 function App() {
@@ -32,8 +34,11 @@ function App() {
         <Route path="/vendor-management/asn-details" element={<ASNDetailsPage />} />
         <Route path="/vendor-management/tag-creation" element={<TagCreationPage />} />
 
+        {/* System Configuration */}
+        <Route path="/system-config" element={<Navigate to="/system-config/user-master" replace />} />
+        <Route path="/system-config/user-master" element={<UserMasterPage />} />
+
         {/* Other modules — sign in until built */}
-        <Route path="/system-config" element={<LoginPage />} />
         <Route path="/hq-operations" element={<LoginPage />} />
         <Route path="/warehouse-management" element={<LoginPage />} />
         <Route path="/store-operations" element={<LoginPage />} />
