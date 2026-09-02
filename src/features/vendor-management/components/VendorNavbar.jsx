@@ -4,9 +4,8 @@ import {
   ClipboardList,
   CheckCircle2,
   Truck,
+  Tag,
   LogOut,
-  Radio,
-  Boxes
 } from 'lucide-react';
 
 import './VendorNavbar.css';
@@ -22,13 +21,10 @@ export default function VendorNavbar({ activePage = 'Vendor Dashboard' }) {
             <img src={logoImg} alt="TeCMi Vyapti" className="vms-navbar__logo" />
           </Link>
 
-          {/* Sub-module Navigation Tabs */}
           <nav className="vms-nav-links" aria-label="Vendor Sub-modules">
             <NavLink
               to="/vendor-management/dashboard"
-              className={({ isActive }) =>
-                `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`
-              }
+              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
             >
               <LayoutDashboard className="vms-nav-icon" />
               <span>Dashboard</span>
@@ -36,9 +32,7 @@ export default function VendorNavbar({ activePage = 'Vendor Dashboard' }) {
 
             <NavLink
               to="/vendor-management/work-orders"
-              className={({ isActive }) =>
-                `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`
-              }
+              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
             >
               <ClipboardList className="vms-nav-icon" />
               <span>Work Order Details</span>
@@ -46,9 +40,7 @@ export default function VendorNavbar({ activePage = 'Vendor Dashboard' }) {
 
             <NavLink
               to="/vendor-management/tag-acknowledgement"
-              className={({ isActive }) =>
-                `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`
-              }
+              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
             >
               <CheckCircle2 className="vms-nav-icon" />
               <span>Tag Receive Acknowledgement</span>
@@ -56,17 +48,23 @@ export default function VendorNavbar({ activePage = 'Vendor Dashboard' }) {
 
             <NavLink
               to="/vendor-management/asn-details"
-              className={({ isActive }) =>
-                `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`
-              }
+              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
             >
               <Truck className="vms-nav-icon" />
               <span>ASN Details</span>
             </NavLink>
+
+            <NavLink
+              to="/vendor-management/tag-creation"
+              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
+            >
+              <Tag className="vms-nav-icon" />
+              <span>Tag Creation</span>
+            </NavLink>
           </nav>
         </div>
 
-        {/* Right Section: User Info & Exit */}
+        {/* Right: User Info & Sign Out */}
         <div className="vms-navbar__right">
           <div className="vms-user-profile">
             <div className="vms-user-avatar">V2</div>
@@ -76,7 +74,7 @@ export default function VendorNavbar({ activePage = 'Vendor Dashboard' }) {
             </div>
           </div>
 
-          <Link to="/login?module=vendor-management" className="vms-logout-btn" title="Sign Out">
+          <Link to="/" className="vms-logout-btn" title="Sign Out">
             <LogOut size={13} />
             <span>Sign Out</span>
           </Link>

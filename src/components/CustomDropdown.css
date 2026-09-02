@@ -1,0 +1,124 @@
+.custom-dropdown-container {
+  position: relative;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.custom-dropdown-trigger {
+  width: 100%;
+  height: 44px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 0 1rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.custom-dropdown-trigger:hover:not(.disabled) {
+  border-color: var(--color-mute);
+}
+
+.custom-dropdown-trigger.open {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.05);
+}
+
+.custom-dropdown-trigger.placeholder .custom-dropdown-text {
+  color: var(--color-mute);
+  font-weight: 400;
+}
+
+.custom-dropdown-icon {
+  color: var(--color-mute);
+  transition: transform 0.2s ease;
+}
+
+.custom-dropdown-trigger.open .custom-dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.custom-dropdown-container.disabled .custom-dropdown-trigger {
+  background-color: var(--color-surface);
+  color: var(--color-mute);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.custom-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+  animation: dropdownFadeIn 0.15s ease-out forwards;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-dropdown-item {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--color-ink);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.custom-dropdown-item:hover {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+
+.custom-dropdown-item.selected {
+  background-color: rgba(15, 23, 42, 0.06);
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.custom-dropdown-check {
+  color: var(--color-brand);
+}
+
+/* Custom Scrollbar for Dropdown Menu */
+.custom-dropdown-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-dropdown-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-dropdown-menu::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 10px;
+}
+
+.custom-dropdown-menu::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mute);
+}

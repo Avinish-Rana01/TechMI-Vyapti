@@ -1,20 +1,41 @@
-import { Link } from 'react-router-dom';
-import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
+import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import {
-  Settings,
+  ArrowRight,
+  BarChart3,
   Building2,
+  Radio,
+  Settings,
+  Store,
   Users,
   Warehouse,
-  Store,
-  BarChart3,
-  ArrowRight,
-  Radio,
-  Boxes
+  ShieldCheck,
+  Cpu,
+  Sliders,
+  Database,
+  Globe2,
+  Network,
+  Layers,
+  FileCheck2,
+  Truck,
+  FileSpreadsheet,
+  Tag,
+  PackageCheck,
+  Boxes,
+  ScanLine,
+  QrCode,
+  ShoppingBag,
+  Receipt,
+  CreditCard,
+  TrendingUp,
+  PieChart,
+  Activity,
+  Gauge
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-import './LandingPage.css';
-import logoImg from '../assets/vyapti_logo_white.png';
+import logoImg from '../assets/vyapti_logo.png';
 import warehouseBg from '../assets/warehouse_bg.jpg';
+import './LandingPage.css';
 
 const modules = [
   {
@@ -25,6 +46,12 @@ const modules = [
     telemetry: 'ROLES & POLICIES',
     icon: Settings,
     path: '/login?module=system-config',
+    watermarkIcon: Cpu,
+    features: [
+      { icon: ShieldCheck, label: 'Roles & Security' },
+      { icon: Sliders, label: 'Parameters' },
+      { icon: Database, label: 'Audit Logs' },
+    ],
   },
   {
     id: 'hq-operations',
@@ -34,6 +61,12 @@ const modules = [
     telemetry: 'CENTRAL GOVERNANCE',
     icon: Building2,
     path: '/login?module=hq-operations',
+    watermarkIcon: Network,
+    features: [
+      { icon: Globe2, label: 'Multi-Facility' },
+      { icon: Layers, label: 'Master Catalog' },
+      { icon: FileCheck2, label: 'Directives' },
+    ],
   },
   {
     id: 'vendor-management',
@@ -43,6 +76,12 @@ const modules = [
     telemetry: 'SUPPLIER & PO PIPELINE',
     icon: Users,
     path: '/login?module=vendor-management',
+    watermarkIcon: Truck,
+    features: [
+      { icon: FileSpreadsheet, label: 'Work Orders' },
+      { icon: Tag, label: 'Tag Creation' },
+      { icon: PackageCheck, label: 'Inbound ASN' },
+    ],
   },
   {
     id: 'warehouse-management',
@@ -52,6 +91,12 @@ const modules = [
     telemetry: 'INVENTORY & FULFILLMENT',
     icon: Warehouse,
     path: '/login?module=warehouse-management',
+    watermarkIcon: Boxes,
+    features: [
+      { icon: Boxes, label: 'Bin Putaway' },
+      { icon: ScanLine, label: 'RFID Inbound' },
+      { icon: QrCode, label: 'Pick & Pack' },
+    ],
   },
   {
     id: 'store-operations',
@@ -61,6 +106,12 @@ const modules = [
     telemetry: 'POS & DISPATCH FLEET',
     icon: Store,
     path: '/login?module=store-operations',
+    watermarkIcon: ShoppingBag,
+    features: [
+      { icon: Store, label: 'POS Terminal' },
+      { icon: Receipt, label: 'Store GRN' },
+      { icon: CreditCard, label: 'Store Restock' },
+    ],
   },
   {
     id: 'reports-analytics',
@@ -70,6 +121,12 @@ const modules = [
     telemetry: 'LIVE METRICS & KPIS',
     icon: BarChart3,
     path: '/login?module=reports-analytics',
+    watermarkIcon: TrendingUp,
+    features: [
+      { icon: Activity, label: 'Throughput KPIs' },
+      { icon: PieChart, label: 'SLA Tracking' },
+      { icon: Gauge, label: 'SP Data Feeds' },
+    ],
   },
 ];
 
@@ -182,16 +239,35 @@ export default function LandingPage() {
           >
             {modules.map((m) => {
               const IconComponent = m.icon;
+              const WatermarkIcon = m.watermarkIcon;
               return (
                 <motion.div key={m.id} variants={itemVariants} style={{ display: 'flex', flexDirection: 'column' }}>
                   <Link to={m.path} className="card">
                     {/* Industrial Caution / Hazard Bar */}
                     <span className="card__caution-bar" />
 
+                    {/* Decorative Gray Watermark SVG */}
+                    <div className="card__watermark" aria-hidden="true">
+                      <WatermarkIcon size={96} strokeWidth={1.25} />
+                    </div>
+
                     <div className="card__header">
                       <div className="card__icon-wrapper">
                         <IconComponent className="card__icon" strokeWidth={1.75} />
                       </div>
+                    </div>
+
+                    {/* Gray SVG Topic Badges to fill white space */}
+                    <div className="card__features-row">
+                      {m.features.map((feat, idx) => {
+                        const FeatIcon = feat.icon;
+                        return (
+                          <div key={idx} className="card__feature-chip">
+                            <FeatIcon size={13} className="card__feature-icon" strokeWidth={1.75} />
+                            <span>{feat.label}</span>
+                          </div>
+                        );
+                      })}
                     </div>
 
                     <div className="card__footer">

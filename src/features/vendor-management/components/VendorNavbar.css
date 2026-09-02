@@ -68,6 +68,10 @@
   box-shadow: 0 2px 6px rgba(11, 15, 25, 0.2);
 }
 
+.vms-nav-link--active:hover {
+  color: var(--color-ink) !important;
+}
+
 .vms-nav-link--active .vms-nav-icon {
   color: var(--color-safety);
 }

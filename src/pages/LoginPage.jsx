@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, ShieldCheck, Warehouse, Boxes, Radio } from 'luc
 import './LoginPage.css';
 import logoImg from '../assets/vyapti_logo.png';
 import warehouseBg from '../assets/warehouse_bg.jpg';
+import systemConfigBg from '../assets/system_config_bg.jpg';
+import vendorManagementBg from '../assets/vendor_management_bg.png';
 
 const MODULE_REGISTRY = {
   'system-config': {
@@ -14,6 +16,7 @@ const MODULE_REGISTRY = {
     zone: 'GLOBAL CONFIG',
     name: 'SYSTEM CONFIGURATION',
     desc: 'Centralized environment parameters, user permissions, and enterprise access governance.',
+    bgImage: systemConfigBg,
   },
   'hq-operations': {
     id: 'hq-operations',
@@ -28,6 +31,7 @@ const MODULE_REGISTRY = {
     zone: 'INBOUND VENDORS',
     name: 'VENDOR MANAGEMENT SYSTEM',
     desc: 'Supplier relationship gateway, inbound purchase orders, item catalogs, and vendor compliance.',
+    bgImage: vendorManagementBg,
   },
   'vendor-management-system': {
     id: 'vendor-management',
@@ -35,6 +39,7 @@ const MODULE_REGISTRY = {
     zone: 'INBOUND VENDORS',
     name: 'VENDOR MANAGEMENT SYSTEM',
     desc: 'Supplier relationship gateway, inbound purchase orders, item catalogs, and vendor compliance.',
+    bgImage: vendorManagementBg,
   },
   'warehouse-management': {
     id: 'warehouse-management',
@@ -217,7 +222,7 @@ export default function LoginPage() {
         {/* Background Photo & Grid */}
         <div 
           className="login-right-photo" 
-          style={{ backgroundImage: `url(${warehouseBg})` }} 
+          style={{ backgroundImage: `url(${activeModule.bgImage || warehouseBg})` }} 
         />
         <div className="login-right-grid" />
         <div className="login-right-crosshairs" />
