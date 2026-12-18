@@ -1,15 +1,24 @@
-import { NavLink, Link } from 'react-router-dom';
-import {
-  Users,
-  LogOut,
-} from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Users } from 'lucide-react';
 
+import { SectionNavLink, NavbarSession } from '../../../components/ModuleNav';
+import { AccessToast } from '../../../components/AccessToast';
+import { useAccessDeniedToast } from '../../../hooks/useAccessDeniedToast';
 import logoImg from '../../../assets/vyapti_logo.png';
 import '../../vendor-management/components/VendorNavbar.css'; // Reusing the same CSS for consistency
 
+const MODULE_ID = 'system-config';
+
+const NAV_ITEMS = [
+  { sectionId: 'user-master', icon: Users },
+];
+
 export default function SystemConfigNavbar({ activePage = 'User Master' }) {
+  const [deniedMsg, showDenied] = useAccessDeniedToast();
+
   return (
     <header className="vms-header-container">
+      <AccessToast message={deniedMsg} />
       {/* Primary Navigation */}
       <div className="vms-navbar">
         <div className="vms-navbar__left">
@@ -18,31 +27,20 @@ export default function SystemConfigNavbar({ activePage = 'User Master' }) {
           </Link>
 
           <nav className="vms-nav-links" aria-label="System Config Sub-modules">
-            <NavLink
-              to="/system-config/user-master"
-              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
-            >
-              <Users className="vms-nav-icon" />
-              <span>User Master</span>
-            </NavLink>
+            {NAV_ITEMS.map((item) => (
+              <SectionNavLink
+                key={item.sectionId}
+                moduleId={MODULE_ID}
+                sectionId={item.sectionId}
+                icon={item.icon}
+                onDenied={showDenied}
+              />
+            ))}
           </nav>
         </div>
 
         {/* Right: User Info & Sign Out */}
-        <div className="vms-navbar__right">
-          <div className="vms-user-profile">
-            <div className="vms-user-avatar" style={{ background: 'linear-gradient(135deg, #0b0f19, #8b5cf6)' }}>AD</div>
-            <div className="vms-user-text">
-              <span className="vms-user-welcome">Welcome, Admin</span>
-              <span className="vms-user-role">GLOBAL ADMIN // SEC-001</span>
-            </div>
-          </div>
-
-          <Link to="/" className="vms-logout-btn" title="Sign Out">
-            <LogOut size={13} />
-            <span>Sign Out</span>
-          </Link>
-        </div>
+        <NavbarSession />
       </div>
 
       {/* Sub-header Breadcrumb Bar */}

@@ -497,32 +497,105 @@
   border-radius: 6px;
 }
 
-.access-denied-toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  box-shadow: 0 10px 25px rgba(185, 28, 28, 0.15);
-}
-
 .card--locked {
-  opacity: 0.58;
   cursor: not-allowed;
-  filter: grayscale(0.35);
+  background-color: var(--color-panel);
 }
 
 .card--locked:hover {
   transform: none;
-  box-shadow: none;
+  box-shadow: var(--shadow-base);
+}
+
+/* Blurred, desaturated preview of a module the user can't open */
+.card__locked-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0.55;
+  filter: blur(1.5px) grayscale(0.6);
+  pointer-events: none;
+  user-select: none;
+}
+
+.card__lock-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--color-ink);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+}
+
+/* Signed-in user chip */
+.header__session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header__user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-ink), var(--color-safety-dark));
+  border-radius: 8px;
+}
+
+.header__user-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.header__user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.header__user-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--color-mute);
+}
+
+.header__signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-graphite);
+  cursor: pointer;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.header__signout:hover {
+  color: #EF5350;
+  border-color: #EF5350;
 }

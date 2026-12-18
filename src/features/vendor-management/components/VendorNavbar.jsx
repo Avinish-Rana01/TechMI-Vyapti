@@ -1,19 +1,34 @@
-import { NavLink, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   ClipboardList,
   CheckCircle2,
   Truck,
   Tag,
-  LogOut,
 } from 'lucide-react';
 
+import { SectionNavLink, NavbarSession } from '../../../components/ModuleNav';
+import { AccessToast } from '../../../components/AccessToast';
+import { useAccessDeniedToast } from '../../../hooks/useAccessDeniedToast';
 import './VendorNavbar.css';
 import logoImg from '../../../assets/vyapti_logo.png';
 
+const MODULE_ID = 'vendor-management';
+
+const NAV_ITEMS = [
+  { sectionId: 'dashboard', icon: LayoutDashboard },
+  { sectionId: 'work-orders', icon: ClipboardList },
+  { sectionId: 'tag-acknowledgement', icon: CheckCircle2 },
+  { sectionId: 'asn-details', icon: Truck },
+  { sectionId: 'tag-creation', icon: Tag },
+];
+
 export default function VendorNavbar({ activePage = 'Vendor Dashboard' }) {
+  const [deniedMsg, showDenied] = useAccessDeniedToast();
+
   return (
     <header className="vms-header-container">
+      <AccessToast message={deniedMsg} />
       {/* Primary Navigation */}
       <div className="vms-navbar">
         <div className="vms-navbar__left">
@@ -22,63 +37,20 @@ export default function VendorNavbar({ activePage = 'Vendor Dashboard' }) {
           </Link>
 
           <nav className="vms-nav-links" aria-label="Vendor Sub-modules">
-            <NavLink
-              to="/vendor-management/dashboard"
-              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
-            >
-              <LayoutDashboard className="vms-nav-icon" />
-              <span>Dashboard</span>
-            </NavLink>
-
-            <NavLink
-              to="/vendor-management/work-orders"
-              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
-            >
-              <ClipboardList className="vms-nav-icon" />
-              <span>Work Order Details</span>
-            </NavLink>
-
-            <NavLink
-              to="/vendor-management/tag-acknowledgement"
-              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
-            >
-              <CheckCircle2 className="vms-nav-icon" />
-              <span>Tag Receive Acknowledgement</span>
-            </NavLink>
-
-            <NavLink
-              to="/vendor-management/asn-details"
-              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
-            >
-              <Truck className="vms-nav-icon" />
-              <span>ASN Details</span>
-            </NavLink>
-
-            <NavLink
-              to="/vendor-management/tag-creation"
-              className={({ isActive }) => `vms-nav-link ${isActive ? 'vms-nav-link--active' : ''}`}
-            >
-              <Tag className="vms-nav-icon" />
-              <span>Tag Creation</span>
-            </NavLink>
+            {NAV_ITEMS.map((item) => (
+              <SectionNavLink
+                key={item.sectionId}
+                moduleId={MODULE_ID}
+                sectionId={item.sectionId}
+                icon={item.icon}
+                onDenied={showDenied}
+              />
+            ))}
           </nav>
         </div>
 
         {/* Right: User Info & Sign Out */}
-        <div className="vms-navbar__right">
-          <div className="vms-user-profile">
-            <div className="vms-user-avatar">V2</div>
-            <div className="vms-user-text">
-              <span className="vms-user-welcome">Welcome, V2</span>
-              <span className="vms-user-role">VENDOR LOGISTICS // OP-88204</span>
-            </div>
-          </div>
-
-          <Link to="/" className="vms-logout-btn" title="Sign Out">
-            <LogOut size={13} />
-            <span>Sign Out</span>
-          </Link>
-        </div>
+        <NavbarSession />
       </div>
 
       {/* Sub-header Breadcrumb Bar */}

@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import {
-  AlertCircle,
   ArrowRight,
+  LogOut,
   BarChart3,
   Building2,
   Lock,
@@ -34,7 +34,11 @@ import {
   Activity,
   Gauge
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { useAuth } from '../hooks/useAuth';
+import { useAccessDeniedToast } from '../hooks/useAccessDeniedToast';
+import { AccessToast } from '../components/AccessToast';
 
 import logoImg from '../assets/vyapti_logo.png';
 import warehouseBg from '../assets/warehouse_bg.jpg';
@@ -48,7 +52,7 @@ const modules = [
     name: 'System Configuration',
     telemetry: 'ROLES & POLICIES',
     icon: Settings,
-    path: '/login?module=system-config',
+    path: '/system-config',
     watermarkIcon: Cpu,
     features: [
       { icon: ShieldCheck, label: 'Roles & Security' },
@@ -63,7 +67,7 @@ const modules = [
     name: 'HQ Operations',
     telemetry: 'CENTRAL GOVERNANCE',
     icon: Building2,
-    path: '/login?module=hq-operations',
+    path: '/hq-operations',
     watermarkIcon: Network,
     features: [
       { icon: Globe2, label: 'Multi-Facility' },
@@ -78,7 +82,7 @@ const modules = [
     name: 'Vendor Management System',
     telemetry: 'SUPPLIER & PO PIPELINE',
     icon: Users,
-    path: '/login?module=vendor-management',
+    path: '/vendor-management',
     watermarkIcon: Truck,
     features: [
       { icon: FileSpreadsheet, label: 'Work Orders' },
@@ -93,7 +97,7 @@ const modules = [
     name: 'Warehouse Management System',
     telemetry: 'INVENTORY & FULFILLMENT',
     icon: Warehouse,
-    path: '/login?module=warehouse-management',
+    path: '/warehouse-management',
     watermarkIcon: Boxes,
     features: [
       { icon: Boxes, label: 'Bin Putaway' },
@@ -108,7 +112,7 @@ const modules = [
     name: 'Store Operations',
     telemetry: 'POS & DISPATCH FLEET',
     icon: Store,
-    path: '/login?module=store-operations',
+    path: '/store-operations',
     watermarkIcon: ShoppingBag,
     features: [
       { icon: Store, label: 'POS Terminal' },
@@ -123,7 +127,7 @@ const modules = [
     name: 'Reports & Analytics',
     telemetry: 'LIVE METRICS & KPIS',
     icon: BarChart3,
-    path: '/login?module=reports-analytics',
+    path: '/reports-analytics',
     watermarkIcon: TrendingUp,
     features: [
       { icon: Activity, label: 'Throughput KPIs' },
@@ -168,20 +172,36 @@ const fadeUpVariants = {
   },
 };
 
-// Permission-based access control (initialized locally until backend auth is connected)
-const USER_PERMISSIONS = ['system-config', 'vendor-management'];
-
 export default function LandingPage() {
-  const [accessDeniedMsg, setAccessDeniedMsg] = useState('');
+  const { user, logout, hasModuleAccess } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [accessDeniedMsg, showAccessDenied] = useAccessDeniedToast();
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
+  const initials = (user?.displayName || user?.username || '?')
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
+  // Redirected here from a module URL the user isn't permitted to open
+  useEffect(() => {
+    if (location.state?.accessDenied) {
+      showAccessDenied();
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.state, location.pathname, navigate, showAccessDenied]);
+
   function handleLockedClick() {
-    setAccessDeniedMsg("You don't have access to the component");
-    window.clearTimeout(window.__accessDeniedTimer);
-    window.__accessDeniedTimer = window.setTimeout(() => {
-      setAccessDeniedMsg('');
-    }, 3000);
+    showAccessDenied();
+  }
+
+  function handleSignOut() {
+    logout();
+    navigate('/login', { replace: true });
   }
 
   function handleMouseMove({ currentTarget, clientX, clientY }) {
@@ -224,6 +244,22 @@ export default function LandingPage() {
         <div className="header__brand">
           <img src={logoImg} alt="TeCMi Vyapti Logo" className="header__logo-img" />
         </div>
+
+        {user && (
+          <div className="header__session">
+            <div className="header__user-avatar">{initials}</div>
+            <div className="header__user-text">
+              <span className="header__user-name">{user.displayName}</span>
+              <span className="header__user-role">
+                {user.role} // {user.isAdmin ? 'ALL MODULES' : `${user.allowedModules.length} OF ${modules.length} MODULES`}
+              </span>
+            </div>
+            <button type="button" className="header__signout" onClick={handleSignOut} title="Sign Out">
+              <LogOut size={13} />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        )}
       </motion.header>
 
       {/* Main Content */}
@@ -248,12 +284,7 @@ export default function LandingPage() {
             </div>
           </motion.div>
 
-          {accessDeniedMsg && (
-            <div className="access-denied-toast" role="alert">
-              <AlertCircle size={16} />
-              <span>{accessDeniedMsg}</span>
-            </div>
-          )}
+          <AccessToast message={accessDeniedMsg} />
 
           {/* Module Grid (3x2 Strict Layout) */}
           <motion.div
@@ -265,7 +296,7 @@ export default function LandingPage() {
             {modules.map((m) => {
               const IconComponent = m.icon;
               const WatermarkIcon = m.watermarkIcon;
-              const hasAccess = USER_PERMISSIONS.includes(m.id);
+              const hasAccess = hasModuleAccess(m.id);
               const cardContent = (
                 <>
                     {/* Industrial Caution / Hazard Bar */}
@@ -335,7 +366,13 @@ export default function LandingPage() {
                         }
                       }}
                     >
-                      {cardContent}
+                      <div className="card__locked-content" aria-hidden="true">
+                        {cardContent}
+                      </div>
+                      <span className="card__lock-badge">
+                        <Lock size={11} strokeWidth={2.5} />
+                        <span>NO ACCESS</span>
+                      </span>
                     </div>
                   )}
                 </motion.div>
