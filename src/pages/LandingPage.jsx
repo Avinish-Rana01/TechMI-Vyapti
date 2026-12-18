@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowRight,
   BarChart3,
   Building2,
+  Lock,
   Radio,
   Settings,
   Store,
@@ -165,9 +168,21 @@ const fadeUpVariants = {
   },
 };
 
+// Permission-based access control (initialized locally until backend auth is connected)
+const USER_PERMISSIONS = ['system-config', 'vendor-management'];
+
 export default function LandingPage() {
+  const [accessDeniedMsg, setAccessDeniedMsg] = useState('');
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+
+  function handleLockedClick() {
+    setAccessDeniedMsg("You don't have access to the component");
+    window.clearTimeout(window.__accessDeniedTimer);
+    window.__accessDeniedTimer = window.setTimeout(() => {
+      setAccessDeniedMsg('');
+    }, 3000);
+  }
 
   function handleMouseMove({ currentTarget, clientX, clientY }) {
     const { left, top } = currentTarget.getBoundingClientRect();
@@ -228,7 +243,17 @@ export default function LandingPage() {
               </div>
               <h1 className="page-header__title">Select Operations Module</h1>
             </div>
+            <div className="page-header__permission-note">
+              Access Policy: Permitted modules only
+            </div>
           </motion.div>
+
+          {accessDeniedMsg && (
+            <div className="access-denied-toast" role="alert">
+              <AlertCircle size={16} />
+              <span>{accessDeniedMsg}</span>
+            </div>
+          )}
 
           {/* Module Grid (3x2 Strict Layout) */}
           <motion.div
@@ -240,9 +265,9 @@ export default function LandingPage() {
             {modules.map((m) => {
               const IconComponent = m.icon;
               const WatermarkIcon = m.watermarkIcon;
-              return (
-                <motion.div key={m.id} variants={itemVariants} style={{ display: 'flex', flexDirection: 'column' }}>
-                  <Link to={m.path} className="card">
+              const hasAccess = USER_PERMISSIONS.includes(m.id);
+              const cardContent = (
+                <>
                     {/* Industrial Caution / Hazard Bar */}
                     <span className="card__caution-bar" />
 
@@ -279,11 +304,40 @@ export default function LandingPage() {
                         </div>
                       </div>
 
-                      <span className="card__action" aria-label="Open Module">
-                        <ArrowRight className="card__action-icon" strokeWidth={2} />
+                      <span className="card__action" aria-label={hasAccess ? 'Open Module' : 'Access Restricted'}>
+                        {hasAccess ? (
+                          <ArrowRight className="card__action-icon" strokeWidth={2} />
+                        ) : (
+                          <Lock className="card__action-icon" strokeWidth={2} />
+                        )}
                       </span>
                     </div>
-                  </Link>
+                </>
+              );
+
+              return (
+                <motion.div key={m.id} variants={itemVariants} style={{ display: 'flex', flexDirection: 'column' }}>
+                  {hasAccess ? (
+                    <Link to={m.path} className="card">
+                      {cardContent}
+                    </Link>
+                  ) : (
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      aria-disabled="true"
+                      className="card card--locked"
+                      onClick={handleLockedClick}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleLockedClick();
+                        }
+                      }}
+                    >
+                      {cardContent}
+                    </div>
+                  )}
                 </motion.div>
               );
             })}

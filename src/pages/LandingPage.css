@@ -484,3 +484,45 @@
   align-items: center;
   gap: 0.5rem;
 }
+
+/* Permission Policy Note & Access Denied State */
+.page-header__permission-note {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.access-denied-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(185, 28, 28, 0.15);
+}
+
+.card--locked {
+  opacity: 0.58;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+}
+
+.card--locked:hover {
+  transform: none;
+  box-shadow: none;
+}
